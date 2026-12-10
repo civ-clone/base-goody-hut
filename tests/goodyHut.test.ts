@@ -107,6 +107,29 @@ describe('placement', (): void => {
     expect(radii).to.deep.equal([2, 2, 2, 2]);
   });
 
+  it('places huts that answer with the rules it was given, not the default registry’s (civ-clone/web-renderer#1643)', (): void => {
+    const goodyHutRegistry = new GoodyHutRegistry(),
+      ruleRegistry = new RuleRegistry(),
+      square = { isLand: () => true } as unknown as Tile,
+      outcome = {} as GoodyHutAction;
+
+    ruleRegistry.register(
+      new Distribution(new Criterion(onLand)),
+      new ActionRule(new Effect((): GoodyHutAction => outcome))
+    );
+
+    distributeHuts(
+      goodyHutRegistry,
+      ruleRegistry
+    )({
+      forEach: (callback: (tile: Tile) => void) => callback(square),
+    } as unknown as World);
+
+    const [hut] = goodyHutRegistry.entries();
+
+    expect(hut.actions({} as Unit)).to.deep.equal([outcome]);
+  });
+
   it('rolls below the probability, one number each time', (): void => {
     const { drawn, rng } = sequence(0.04999, 0.05, 0.9),
       roll = chance(0.05, rng);
