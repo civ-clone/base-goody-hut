@@ -36,7 +36,8 @@ export const chance =
 /**
  * A world `Built` effect: puts a hut on each square every `Distribution` rule allows, in the world's order. Each
  * square's rules are asked in order until one says no, so a later rule (a roll, say) is only asked for squares that
- * pass the earlier ones, and a hut placed counts for the squares after it.
+ * pass the earlier ones, and a hut placed counts for the squares after it. Each hut answers with `ruleRegistry`'s
+ * rules when it's entered (civ-clone/web-renderer#1643).
  */
 export const distributeHuts =
   (
@@ -52,7 +53,7 @@ export const distributeHuts =
           rule.validate(tile)
         )
       ) {
-        goodyHutRegistry.register(new GoodyHut(tile));
+        goodyHutRegistry.register(new GoodyHut(tile, ruleRegistry));
       }
     });
   };
