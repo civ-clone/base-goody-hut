@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-goody-hut",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The goody-hut wiring a ruleset wraps in its own rules: placing huts when the world is built, a unit opening one, a random outcome and the events, and the conditions of the outcomes a hut offers.",
   "repository": "git@github.com:civ-clone/base-goody-hut.git",
   "keywords": [
